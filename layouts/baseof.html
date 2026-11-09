@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <nav class="site-nav">
+        <a href="{{ "/product/" | relURL }}">Products</a>
+        <a href="{{ "/blog/" | relURL }}">Blog</a>
+      </nav>
+    </header>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer">
+      <p>&copy; {{ now.Year }} Carlos Solís. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

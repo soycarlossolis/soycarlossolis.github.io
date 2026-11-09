@@ -3,33 +3,7 @@
 <!-- This site was created with a prompt, learn how to do it too -->
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGCZPMDZJH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-WGCZPMDZJH');
-  </script>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carlos Solís | Developer Advocate & AI Specialist</title>
-  <meta name="description"
-    content="Official site of Carlos Solís, Developer Advocate and Artificial Intelligence Instructor (LinkedIn Learning & O'Reilly). Learn about Google AI Studio, Gemini CLI, and Human-in-the-Loop development.">
-
-  <!-- SEO Open Graph -->
-  <meta property="og:title" content="Carlos Solís | Developer Advocate & AI Specialist">
-  <meta property="og:description"
-    content="Official site of Carlos Solís, Developer Advocate and Artificial Intelligence Instructor. Learn to build the future with AI.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://soycarlossolis.github.io/">
-
-  <!-- Google Fonts Preconnect and Load -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {{ partial "head.html" . }}
 
   <style>
     :root {

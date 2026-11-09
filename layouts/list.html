@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="page">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="card-list">
+    {{- range .Pages }}
+    <li class="card">
+      <a href="{{ .RelPermalink }}">
+        <h2>{{ .Title }}</h2>
+        {{- if eq .Section "blog" }}<p class="eyebrow">{{ .Date.Format "January 2, 2006" }}</p>{{ end }}
+        <p>{{ or .Description .Summary | plainify | truncate 160 }}</p>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

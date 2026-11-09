@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="page">
+  <header class="page-header">
+    {{- if eq .Section "blog" }}
+    <p class="eyebrow"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- with .Params.cta }}
+  <p><a class="button" href="{{ .url }}">{{ .label }}</a></p>
+  {{- end }}
+</article>
+{{ end }}

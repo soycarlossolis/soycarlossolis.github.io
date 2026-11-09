@@ -1,0 +1,18 @@
+baseURL = "https://carlossolis.com/"
+locale = "en"
+title = "Carlos Solís"
+disableKinds = ["taxonomy", "term"]
+
+# Clean URLs: /product/item-one/, /blog/first-post/, /campaign/winter-sale/
+[permalinks]
+  [permalinks.page]
+    product = "/product/:slug/"
+    campaign = "/campaign/:slug/"
+    blog = "/blog/:slug/"
+
+[params]
+  description = "Official site of Carlos Solís, Developer Advocate and Artificial Intelligence Instructor (LinkedIn Learning & O'Reilly)."
+  googleAnalytics = "G-WGCZPMDZJH"
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow raw HTML inside Markdown (embeds, forms, etc.)
