@@ -4,7 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {{- $title := cond .IsHome .Title (printf "%s | %s" .Title site.Title) }}
 {{- $desc := or .Description .Summary site.Params.description | plainify | strings.TrimSpace }}
-<title>{{ site.Title }} | {{ site.Params.name }} - {{ site.Params.description }}</title>
+{{- /* Home: fixed title with site keyword. Other pages: page title + author name. */ -}}
+{{- $docTitle := cond .IsHome (printf "%s | %s - %s" site.Title site.Params.name site.Params.description) (printf "%s | %s" .Title site.Params.name) }}
+<title>{{ $docTitle }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
 
