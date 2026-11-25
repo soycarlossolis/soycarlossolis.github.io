@@ -1,0 +1,4 @@
+{{- /* Used only by the risotto theme (/blog). Wraps the theme's head and adds site analytics. */ -}}
+{{ partial "analytics.html" . }}
+{{ partial "risotto/head.html" . }}
+<link rel="canonical" href="{{ .Permalink }}">

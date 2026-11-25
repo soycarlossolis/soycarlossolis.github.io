@@ -1,6 +1,6 @@
 baseURL = "https://carlossolis.com/"
-locale = "en"
-title = "Carlos Solís"
+locale = "es"
+title = " IA con supervisión humana"
 disableKinds = ["taxonomy", "term"]
 
 # Clean URLs: /product/item-one/, /blog/first-post/, /campaign/winter-sale/
@@ -11,8 +11,44 @@ disableKinds = ["taxonomy", "term"]
     blog = "/blog/:slug/"
 
 [params]
-  description = "Official site of Carlos Solís, Developer Advocate and Artificial Intelligence Instructor (LinkedIn Learning & O'Reilly)."
+  name = "Carlos Solís"
+  description = "Developer Advocate & AI Specialist"
   googleAnalytics = "G-WGCZPMDZJH"
 
 [markup.goldmark.renderer]
   unsafe = true   # allow raw HTML inside Markdown (embeds, forms, etc.)
+
+# ── Risotto theme, applied ONLY to /blog ─────────────────────────────
+# Instead of `theme = "risotto"` (which would apply it site-wide), we import
+# the theme as a module and mount its templates into layouts/blog/.
+[module]
+  [[module.imports]]
+    path = "risotto"
+    [[module.imports.mounts]]
+      source = "layouts/_default"
+      target = "layouts/blog"
+      files = ["baseof.html", "single.html", "li.html"]
+    [[module.imports.mounts]]
+      source = "layouts/post"            # risotto's post list (titles + summaries)
+      target = "layouts/blog"
+    [[module.imports.mounts]]
+      source = "layouts/partials"
+      target = "layouts/_partials"
+    [[module.imports.mounts]]
+      source = "layouts/partials"        # same partials, namespaced, so our head.html can wrap theirs
+      target = "layouts/_partials/risotto"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+
+[params.theme]
+  palette = "base16-dark"   # see themes/risotto/assets/css/palettes/
+
+[params.about]
+  title = "Carlos Solís"
+  description = "Developer Advocate & AI Specialist"
+
+[[params.socialLinks]]
+  icon = "fa-brands fa-linkedin"
+  title = "LinkedIn"
+  url = "https://www.linkedin.com/learning/instructors/carlos-solis"

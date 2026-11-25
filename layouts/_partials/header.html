@@ -1,0 +1,32 @@
+{{- /*
+  Overrides risotto's header (used only on /blog).
+  Shows a console-like path:  site title / blog / post-slug
+*/ -}}
+{{- $section := site.GetPage "/blog" -}}
+<nav class="page__nav main-nav">
+  <ul>
+    <li class="nomarker">
+      <h1 class="page__logo">
+        <span class="page__logo-inner console-path">
+          <a href="{{ "/" | relURL }}">{{ site.Title }}</a>
+          {{- with $section }}
+          <span class="console-path__sep">/</span>
+          {{- if eq $.RelPermalink .RelPermalink }}
+          <span class="console-path__current">{{ .Title | urlize }}</span>
+          {{- else }}
+          <a href="{{ .RelPermalink }}">{{ .Title | urlize }}</a>
+          {{- end }}
+          {{- end }}
+          {{- if .IsPage }}
+          <span class="console-path__sep">/</span>
+          <span class="console-path__current">{{ or .Slug .File.ContentBaseName }}</span>
+          {{- end }}
+        </span>
+      </h1>
+    </li>
+    {{- $currentPage := . }}
+    {{- range site.Menus.main }}
+    <li class="main-nav__item"><a class="nav-main-item{{ if or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }} active{{ end }}" href="{{ .URL | relLangURL }}" title="{{ .Title }}">{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
