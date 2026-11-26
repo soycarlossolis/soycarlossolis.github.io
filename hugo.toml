@@ -19,31 +19,27 @@ disableKinds = ["taxonomy", "term"]
 [markup.goldmark.renderer]
   unsafe = true   # allow raw HTML inside Markdown (embeds, forms, etc.)
 
-# ── Risotto theme, applied ONLY to /blog ─────────────────────────────
-# Instead of `theme = "risotto"` (which would apply it site-wide), we import
+# ── Gohan theme, applied ONLY to /blog ───────────────────────────────
+# Instead of `theme = "gohan"` (which would apply it site-wide), we import
 # the theme as a module and mount its templates into layouts/blog/.
 [module]
   [[module.imports]]
-    path = "risotto"
+    path = "gohan"
     [[module.imports.mounts]]
-      source = "layouts/_default"
-      target = "layouts/blog"
-      files = ["baseof.html", "single.html", "li.html"]
-    [[module.imports.mounts]]
-      source = "layouts/post"            # risotto's post list (titles + summaries)
+      source = "layouts/blog"
       target = "layouts/blog"
     [[module.imports.mounts]]
       source = "layouts/partials"
       target = "layouts/_partials"
     [[module.imports.mounts]]
       source = "layouts/partials"        # same partials, namespaced, so our head.html can wrap theirs
-      target = "layouts/_partials/risotto"
+      target = "layouts/_partials/gohan"
     [[module.imports.mounts]]
       source = "assets"
       target = "assets"
 
 [params.theme]
-  palette = "base16-dark"   # see themes/risotto/assets/css/palettes/
+  palette = "base16-dark"   # see themes/gohan/assets/css/palettes/
 
 [params.about]
   title = "Carlos Solís"
@@ -63,6 +59,6 @@ disableKinds = ["taxonomy", "term"]
 #           sistema ve el cambio de palabra sin el giro de las fichas.
 #           Con false, las fichas giran siempre.
 [params.heroFlap]
-  words = ["supervisión", "creatividad"]
+  words = ["supervisión", "creatividad", "visión", "Guía", "Perspectiva", "alineación", "regulación"]
   interval = 3
   respectReducedMotion = false

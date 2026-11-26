@@ -1,0 +1,5 @@
+name = "gohan"
+license = "MIT"
+description = "A simplified, minimalist blog theme based on risotto."
+tags = ["blog", "minimal", "dark mode"]
+features = []
