@@ -5,7 +5,7 @@
 {{- $title := cond .IsHome .Title (printf "%s | %s" .Title site.Title) }}
 {{- $desc := or .Description .Summary site.Params.description | plainify | strings.TrimSpace }}
 {{- /* Home: fixed title with site keyword. Other pages: page title + author name. */ -}}
-{{- $docTitle := cond .IsHome (printf "%s | %s - %s" site.Title site.Params.name site.Params.description) (printf "%s | %s" .Title site.Params.name) }}
+{{- $docTitle := cond .IsHome (printf "%s | %s" site.Params.description site.Title) (printf "%s | %s" .Title site.Params.name) }}
 <title>{{ $docTitle }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">

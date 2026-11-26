@@ -2,28 +2,22 @@
 <html lang="es">
 
 <head>
+  {{- /* Lets CSS reserve the split-flap space before the script runs (avoids layout shift). */}}
+  <script>document.documentElement.classList.add("flap-js")</script>
   {{ partial "site-head.html" . }}
 
   <style>
     :root {
-      --bg-color: #FAFAFA;
-      --text-main: #111111;
-      --text-muted: #666666;
-      --border-color: #E5E5E7;
-      --accent-color: #4F46E5;
-      /* Elegant tech-focused Indigo */
-      --accent-hover: #4338CA;
-      --accent-light: rgba(79, 70, 229, 0.08);
-      --error-color: #EF4444;
-      --success-color: #10B981;
-      --radius-sm: 6px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      --max-width: 720px;
+      --bg-color: #202020;
+      --text-main: #FFFFFF;
+      --text-muted: rgba(204, 204, 204, 0.78);
+      --border-color: rgba(204, 204, 204, 0.2);
+      --surface-hover: rgba(17, 17, 17, 0.06);
+      --placeholder-bg: #0E0E0E;
+      --transition: all 0.2s ease;
+      --max-width: 680px;
     }
 
-    /* Resets & Base Styles */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -34,463 +28,508 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Left Fixed Sidebar Navigation */
+    .side-nav {
+      position: fixed;
+      left: 0;
+      top: 32%;
+      width: 156px;
+      z-index: 10;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-main);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .side-nav a:hover,
+    .side-nav a.is-active {
+      background-color: var(--surface-hover);
+      font-weight: 700;
+    }
+
+    /* Main Centered Container */
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 120px 24px 80px;
       display: flex;
       flex-direction: column;
-      gap: 56px;
+      gap: 44px;
     }
 
-    /* Keyframe Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Hero / Header Section */
+    /* Hero Section */
     .hero {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      gap: 10px;
     }
 
     .hero-title {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
       color: var(--text-main);
-      text-wrap: balance;
     }
 
-    .hero-tagline {
-      font-size: 20px;
+    .hero-subtitle {
+      font-size: 18px;
       font-weight: 600;
-      color: var(--accent-color);
+      color: var(--text-main);
       letter-spacing: -0.01em;
     }
 
-    .hero-desc {
-      font-size: 16px;
-      color: var(--text-muted);
-      text-wrap: pretty;
-      max-width: 660px;
-    }
-
-    /* Social Proof / Brands */
-    .brands-badge-container {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-color);
-      padding: 6px 14px;
-      border-radius: 100px;
-      font-size: 13px;
+    .hero-meta {
+      font-size: 15px;
       font-weight: 500;
       color: var(--text-muted);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-      transition: var(--transition);
     }
 
-    .brand-badge:hover {
-      border-color: var(--text-muted);
+    /* Video / Image Placeholder under "Humans in the loop" */
+    .hero-media-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1b1b1b 0%, #0d0d0d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .hero-media-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 36px;
+    }
+
+    .play-button {
+      position: relative;
+      z-index: 1;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    /* Alternating Editorial Blocks */
+    .editorial-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .editorial-item {
+      display: grid;
+      grid-template-columns: 1fr 144px;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .editorial-item--reverse {
+      grid-template-columns: 144px 1fr;
+    }
+
+    .editorial-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 4px 0 4px 16px;
+      border-left: 1px solid var(--border-color);
+    }
+
+    .editorial-item--reverse .editorial-body {
+      padding: 4px 16px 4px 0;
+      border-left: none;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .editorial-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-main);
-      transform: translateY(-1px);
     }
 
-    .badge-icon {
-      color: var(--accent-color);
+    .editorial-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .editorial-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .editorial-thumb {
+      width: 144px;
+      height: 144px;
+      background-color: var(--placeholder-bg);
       flex-shrink: 0;
     }
 
-    /* Newsletter Card Section */
-    .newsletter-section {
-      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .newsletter-card {
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .newsletter-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent-color), #3B82F6);
-    }
-
-    .newsletter-header {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .newsletter-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      text-wrap: balance;
-    }
-
-    .newsletter-subtitle {
-      font-size: 15px;
-      color: var(--text-muted);
-      text-wrap: pretty;
-    }
-
-    .newsletter-form {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .input-group {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .email-input {
-      flex: 1;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--text-main);
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      outline: 2px solid transparent;
-      outline-offset: -2px;
-      transition: var(--transition);
-    }
-
-    .email-input:focus {
-      border-color: var(--accent-color);
-      outline-color: var(--accent-light);
-      box-shadow: 0 0 0 4px var(--accent-light);
-    }
-
-    .submit-button {
-      background-color: var(--accent-color);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 600;
-      font-family: inherit;
-      padding: 14px 24px;
-      border: none;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: var(--transition);
-      box-shadow: 0 2px 4px rgba(79, 70, 229, 0.15);
-    }
-
-    .submit-button:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-    }
-
-    .submit-button:active {
-      transform: translateY(0);
-    }
-
-    /* Modern Native CSS Validation States */
-    .validation-message {
-      display: none;
-      font-size: 13px;
-      margin-top: 8px;
-      font-weight: 500;
-    }
-
-    .email-input:user-invalid {
-      border-color: var(--error-color);
-      background-color: rgba(239, 68, 68, 0.01);
-    }
-
-    .email-input:user-invalid:focus {
-      outline-color: rgba(239, 68, 68, 0.15);
-      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
-    }
-
-    .email-input:user-invalid~.error-msg {
-      display: block;
-      color: var(--error-color);
-    }
-
-    .email-input:user-valid {
-      border-color: var(--success-color);
-      background-color: rgba(16, 185, 129, 0.01);
-    }
-
-    .email-input:user-valid:focus {
-      outline-color: rgba(16, 185, 129, 0.15);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
-    }
-
-    .email-input:user-valid~.success-msg {
-      display: block;
-      color: var(--success-color);
-    }
-
-    /* Featured Topics Section */
+    /* Existing Blog / Featured Topics Section */
     .featured-topics {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
     }
 
     .section-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-main);
-      text-wrap: balance;
     }
 
     .topics-grid {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .topic-card {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 24px;
+      border-left: 1px solid var(--border-color);
+      padding: 6px 0 6px 16px;
       transition: var(--transition);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
     }
 
     .topic-card:hover {
-      border-color: var(--text-muted);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
-      transform: translateY(-2px);
+      background-color: var(--surface-hover);
+    }
+
+    .topic-card a {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
     }
 
     .topic-icon {
-      background-color: var(--bg-color);
       color: var(--text-main);
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-color);
-      transition: var(--transition);
+      padding-top: 2px;
       flex-shrink: 0;
-    }
-
-    .topic-card:hover .topic-icon {
-      background-color: var(--accent-light);
-      color: var(--accent-color);
-      border-color: rgba(79, 70, 229, 0.2);
     }
 
     .topic-content {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .topic-name {
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .topic-desc {
       font-size: 14px;
       color: var(--text-muted);
-      text-wrap: pretty;
     }
 
-    /* Footer Section */
+    /* Footer */
     .footer {
-      padding-top: 32px;
+      padding-top: 24px;
       border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
-      animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .social-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--text-muted);
-      text-decoration: none;
+      color: var(--text-main);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       transition: var(--transition);
     }
 
     .social-link:hover {
-      color: var(--accent-color);
+      opacity: 0.7;
     }
 
     .copyright {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-muted);
     }
 
-    /* Mobile Responsive Optimizations */
-    @media (max-width: 600px) {
-      .container {
-        padding: 48px 16px;
-        gap: 40px;
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .side-nav {
+        position: static;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        border-top: none;
+        border-bottom: 1px solid var(--border-color);
       }
 
+      .side-nav a {
+        flex: 1 1 auto;
+        text-align: center;
+        border-bottom: none;
+        padding: 10px 12px;
+      }
+
+      .side-nav a:last-child {
+        border-right: none;
+      }
+
+      .container {
+        padding: 48px 20px 64px;
+      }
+    }
+
+    @media (max-width: 600px) {
       .hero-title {
         font-size: 32px;
       }
 
-      .hero-tagline {
-        font-size: 18px;
+      .editorial-item,
+      .editorial-item--reverse {
+        grid-template-columns: 1fr;
       }
 
-      .newsletter-card {
-        padding: 24px;
-      }
-
-      .input-group {
-        flex-direction: column;
-      }
-
-      .submit-button {
+      .editorial-thumb {
         width: 100%;
-        padding: 16px;
+        height: 180px;
+        order: -1;
       }
 
-      .topic-card {
-        padding: 20px;
-        gap: 16px;
+      .editorial-item--reverse .editorial-body {
+        border-right: none;
+        border-left: 1px solid var(--border-color);
+        padding: 4px 0 4px 16px;
       }
 
       .footer {
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
-        padding-top: 24px;
       }
+    }
+
+    /* ── Split-flap H1 ───────────────────────────────────────────── */
+    .flap-text .line {
+      display: block;
+    }
+
+    .flap-board {
+      display: none;
+    }
+
+    /* Once the board is built, the real text stays in the page for search
+       engines and screen readers, but is hidden visually. */
+    .flap-js .flap-text,
+    .flap-ready .flap-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .flap-js .flap-board,
+    .flap-ready .flap-board {
+      --tile-w: min(46px, calc((min(100vw, var(--max-width)) - 48px) / var(--cols) - 4px));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: calc(var(--tile-w) * 1.35 * 3 + 12px);
+    }
+
+    .flap-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tile {
+      position: relative;
+      width: var(--tile-w);
+      height: calc(var(--tile-w) * 1.35);
+      perspective: 300px;
+      font-size: calc(var(--tile-w) * 0.8);
+      font-weight: 700;
+      line-height: calc(var(--tile-w) * 1.35);
+      text-align: center;
+      color: #F4F4F4;
+    }
+
+    .tile .half {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      overflow: hidden;
+      background: #111111;
+      backface-visibility: hidden;
+    }
+
+    .tile .half>span {
+      display: block;
+      height: 200%;
+    }
+
+    .tile .top {
+      top: 0;
+      border-radius: 4px 4px 0 0;
+      transform-origin: bottom;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.7);
+    }
+
+    .tile .bottom {
+      bottom: 0;
+      border-radius: 0 0 4px 4px;
+      transform-origin: top;
+      background: #161616;
+    }
+
+    .tile .bottom>span {
+      transform: translateY(-50%);
+    }
+
+    .tile .flap {
+      z-index: 2;
     }
   </style>
 </head>
 
 <body>
+
+  {{ partial "sidebar.html" . }}
   <div class="container">
 
     <!-- Hero / Header Section -->
     <header class="hero">
-      <h1 class="hero-title">{{site.Title}}</h1>
-      <h2>{{site.Params.name}} - Especialista en IA y formador de equipos</h2>
+      {{- /*
+      H1 with split-flap animation.
+      .flap-text holds the real, indexable H1 and never changes.
+      .flap-board is decorative (aria-hidden) and built by assets/js/split-flap.js.
+      Settings: hugo.toml → [params.heroFlap]
+      */}}
+      {{- $flap := site.Params.heroFlap }}
+      {{- $words := $flap.words | default (slice "supervisión") }}
+      {{- $rows := slice "IA con" (index $words 0) "humana" }}
+      {{- $cols := 0 }}
+      {{- range $words }}{{ $cols = math.Max $cols (strings.RuneCount .) }}{{ end }}
+      {{- range $rows }}{{ $cols = math.Max $cols (strings.RuneCount .) }}{{ end }}
+      <h1 class="hero-title flap-title">
+        <span class="flap-text">
+          <span class="line">IA con</span>
+          <span class="line">{{ index $words 0 }}</span>
+          <span class="line">humana</span>
+        </span>
+        <span class="flap-board" aria-hidden="true" style="{{ printf " --cols: %d" (int $cols) | safeCSS }}"
+          data-words="{{ $words | jsonify }}" data-rows="{{ $rows | jsonify }}"
+          data-interval="{{ $flap.interval | default 3 }}"></span>
+      </h1>
+      <p class="hero-subtitle">{{ site.Params.name }} · Especialista en IA y formador de equipos</p>
 
-
-
-
+      <!-- Placeholder Media -->
+      {{- /* Placeholder: hidden from search engines and screen readers until it holds real media. */}}
 
     </header>
 
     <!-- Main Content Area -->
-    <main style="display: flex; flex-direction: column; gap: 56px;">
+    <main style="display: flex; flex-direction: column; gap: 48px;">
 
 
 
+      <!-- Existing Blog Posts Section -->
+      <section class="editorial-feed" id="blog" aria-labelledby="blog-heading">
+        <h2 class="section-title" id="blog-heading">Últimos artículos</h2>
 
-      <section class="featured-topics">
-        <h2 class="section-title">Featured Topics & Courses</h2>
 
-        <div class="topics-grid">
-          {{- range where site.RegularPages "Section" "blog" }}
-          <div class="topic-card">
-            <a href="{{ .RelPermalink }}">
-              <div class="topic-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-              </div>
-              <div class="topic-content">
-                <h3 class="topic-name">{{ .Title }}</h3>
-                <p class="eyebrow">{{ .Date.Format "January 2, 2006" }}</p>
-                <p class="topic-desc">{{ or .Description .Summary | plainify | truncate 160 }}</p>
-            </a>
+        {{- range $i, $p := first 6 (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+        {{- $isOdd := eq (mod $i 2) 0 }}
+
+        <article class="editorial-item{{ if $isOdd }} editorial-item--reverse{{ end }}">
+          {{- if $isOdd }}
+          <div class="editorial-thumb" aria-hidden="true"></div>
+          {{- end }}
+          <div class="editorial-body">
+            <p class="editorial-eyebrow">
+              {{ or .Params.category "Opinión IA" }} ·
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+            </p>
+            <h3 class="editorial-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p class="editorial-desc">{{ or .Description .Summary | plainify | truncate 160 }}</p>
           </div>
+          {{- if not $isOdd }}
+          <div class="editorial-thumb" aria-hidden="true"></div>
+          {{- end }}
+        </article>
+        {{- end }}
 
-        </div>
+      </section>
 
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a class="social-link" id="linkedin-link" href="https://www.linkedin.com/in/soycarlossolis/" target="_blank"
+          rel="noopener noreferrer" aria-label="Perfil de LinkedIn de Carlos Solís">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+      <p class="copyright">&copy; {{ now.Year }} Carlos Solís. Todos los derechos reservados.</p>
+    </footer>
 
   </div>
+  {{- with resources.Get "js/split-flap.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer
+    onerror="document.documentElement.classList.remove('flap-js')"></script>
   {{- end }}
-
-  </section>
-
-
-
-  </main>
-
-  <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-links">
-      <a class="social-link" id="linkedin-link" href="https://www.linkedin.com/in/soycarlossolis/" target="_blank"
-        rel="noopener noreferrer" aria-label="Carlos Solís's LinkedIn profile">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-          <path
-            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-        </svg>
-        Connect on LinkedIn
-      </a>
-    </div>
-    <p class="copyright">&copy; 2026 Carlos Solís. All rights reserved.</p>
-  </footer>
-
-  </div>
 </body>
 
 </html>

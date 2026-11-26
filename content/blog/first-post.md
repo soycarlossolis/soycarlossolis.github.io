@@ -1,6 +1,7 @@
 ---
 title: "First Post"
 description: "The first post on the new blog."
+category: Experimentos
 date: 2026-11-09
 ---
 

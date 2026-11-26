@@ -1,6 +1,6 @@
 baseURL = "https://carlossolis.com/"
 locale = "es"
-title = " IA con supervisión humana"
+title = "Carlos Solís"
 disableKinds = ["taxonomy", "term"]
 
 # Clean URLs: /product/item-one/, /blog/first-post/, /campaign/winter-sale/
@@ -12,8 +12,9 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   name = "Carlos Solís"
-  description = "Developer Advocate & AI Specialist"
+  description = "IA con supervisión humana"
   googleAnalytics = "G-WGCZPMDZJH"
+  title = " IA con supervisión humana"
 
 [markup.goldmark.renderer]
   unsafe = true   # allow raw HTML inside Markdown (embeds, forms, etc.)
@@ -52,3 +53,16 @@ disableKinds = ["taxonomy", "term"]
   icon = "fa-brands fa-linkedin"
   title = "LinkedIn"
   url = "https://www.linkedin.com/learning/instructors/carlos-solis"
+
+# ── H1 split-flap de la home ───────────────────────────────────────
+# words:    palabras que rotan en la línea del medio ("IA con / ___ / humana").
+#           La PRIMERA es la que se indexa en el H1: mantenla como keyword principal.
+#           El bucle recorre la lista y vuelve a empezar desde la primera.
+# interval: segundos que se muestra cada palabra antes de cambiar.
+# respectReducedMotion: si es true, quien tenga activado "Reducir movimiento" en su
+#           sistema ve el cambio de palabra sin el giro de las fichas.
+#           Con false, las fichas giran siempre.
+[params.heroFlap]
+  words = ["supervisión", "creatividad"]
+  interval = 3
+  respectReducedMotion = false
