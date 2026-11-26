@@ -91,10 +91,14 @@
     }
 
     .hero-subtitle {
-      font-size: 18px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--text-muted);
       letter-spacing: -0.01em;
+      order: -1;
+      text-align: center;
+      margin-bottom: 30px;
+    }
     }
 
     .hero-meta {
@@ -353,6 +357,11 @@
     }
 
     /* ── Split-flap H1 ───────────────────────────────────────────── */
+    /* The H1 is a size container, so the tiles can be sized from its real width. */
+    .flap-title {
+      container-type: inline-size;
+    }
+
     .flap-text .line {
       display: block;
     }
@@ -376,7 +385,8 @@
 
     .flap-js .flap-board,
     .flap-ready .flap-board {
-      --tile-w: min(46px, calc((min(100vw, var(--max-width)) - 48px) / var(--cols) - 4px));
+      /* --cols tiles plus their 4px gaps fill 100% of the H1 width. */
+      --tile-w: calc((100cqw - (var(--cols) - 1) * 4px) / var(--cols));
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -466,7 +476,8 @@
         </span>
         <span class="flap-board" aria-hidden="true" style="{{ printf " --cols: %d" (int $cols) | safeCSS }}"
           data-words="{{ $words | jsonify }}" data-rows="{{ $rows | jsonify }}"
-          data-interval="{{ $flap.interval | default 3 }}"></span>
+          data-interval="{{ $flap.interval | default 3 }}"
+          data-respect-reduced-motion="{{ $flap.respectReducedMotion | default false }}"></span>
       </h1>
       <p class="hero-subtitle">{{ site.Params.name }} · Especialista en IA y formador de equipos</p>
 
@@ -495,7 +506,7 @@
           <div class="editorial-body">
             <p class="editorial-eyebrow">
               {{ or .Params.category "Opinión IA" }} ·
-              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+              <time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
             </p>
             <h3 class="editorial-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
             <p class="editorial-desc">{{ or .Description .Summary | plainify | truncate 160 }}</p>
