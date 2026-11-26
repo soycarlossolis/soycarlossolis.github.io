@@ -1,11 +1,32 @@
-<nav class="page__nav main-nav">
-  <ul>
-    <li class="nomarker">
-      <h1 class="page__logo"><a href="{{ "/" | relURL }}" class="page__logo-inner">{{ .Site.Title }}</a></h1>
+{{- $isBlog := eq .Section "blog" -}}
+<nav class="gohan-nav" aria-label="Navegación principal">
+  <ul class="gohan-nav__list">
+    <li class="gohan-nav__item">
+      <a class="gohan-nav__link{{ if .IsHome }} is-active{{ end }}" href="{{ "/" | relURL }}">Home</a>
     </li>
-    {{ $currentPage := . }}
-    {{ range .Site.Menus.main }}
-    <li class="main-nav__item"><a class="nav-main-item{{ if or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }} active{{ end }}" href="{{ .URL | relLangURL }}" title="{{ .Title }}">{{ .Name }}</a></li>
-    {{ end }}
+    <li class="gohan-nav__item">
+      <a class="gohan-nav__link{{ if $isBlog }} is-active{{ end }}" href="{{ "/blog/" | relURL }}">Blog</a>
+    </li>
+    <li class="gohan-nav__item">
+      <a class="gohan-nav__link" href="{{ "/#sobre-mi" | relURL }}">Sobre mi</a>
+    </li>
+
+    <!--
+    <li class="gohan-nav__item gohan-nav__item--icon" aria-hidden="true">
+      <a class="gohan-nav__icon-link" href="{{ "/" | relURL }}" tabindex="-1" aria-label="Inicio">
+        <img src="/images/cane.png" width="50" height="50" />
+      </a>
+    </li>
+    -->
+
+    <li class="gohan-nav__item">
+      <a class="gohan-nav__link" href="{{ "/#libros" | relURL }}">Libros</a>
+    </li>
+    <li class="gohan-nav__item">
+      <a class="gohan-nav__link" href="{{ "/cursos/" | relURL }}">Cursos</a>
+    </li>
+    <li class="gohan-nav__item">
+      <a class="gohan-nav__link" href="https://www.linkedin.com/in/soycarlossolis/" target="_blank" rel="noopener noreferrer">Consultoria</a>
+    </li>
   </ul>
 </nav>

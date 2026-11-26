@@ -3,7 +3,9 @@ locale = "es"
 title = "Carlos Solís"
 disableKinds = ["taxonomy", "term"]
 
-# Clean URLs: /product/item-one/, /blog/first-post/, /campaign/winter-sale/
+[minify]
+  minifyOutput = true
+  
 [permalinks]
   [permalinks.page]
     product = "/product/:slug/"
@@ -14,14 +16,11 @@ disableKinds = ["taxonomy", "term"]
   name = "Carlos Solís"
   description = "IA con supervisión humana"
   googleAnalytics = "G-WGCZPMDZJH"
-  title = " IA con supervisión humana"
 
 [markup.goldmark.renderer]
-  unsafe = true   # allow raw HTML inside Markdown (embeds, forms, etc.)
+  unsafe = true
 
-# ── Gohan theme, applied ONLY to /blog ───────────────────────────────
-# Instead of `theme = "gohan"` (which would apply it site-wide), we import
-# the theme as a module and mount its templates into layouts/blog/.
+# Gohan theme (solo /blog)
 [module]
   [[module.imports]]
     path = "gohan"
@@ -32,14 +31,14 @@ disableKinds = ["taxonomy", "term"]
       source = "layouts/partials"
       target = "layouts/_partials"
     [[module.imports.mounts]]
-      source = "layouts/partials"        # same partials, namespaced, so our head.html can wrap theirs
+      source = "layouts/partials"
       target = "layouts/_partials/gohan"
     [[module.imports.mounts]]
       source = "assets"
       target = "assets"
 
 [params.theme]
-  palette = "base16-dark"   # see themes/gohan/assets/css/palettes/
+  palette = "base16-dark"
 
 [params.about]
   title = "Carlos Solís"
@@ -50,14 +49,6 @@ disableKinds = ["taxonomy", "term"]
   title = "LinkedIn"
   url = "https://www.linkedin.com/learning/instructors/carlos-solis"
 
-# ── H1 split-flap de la home ───────────────────────────────────────
-# words:    palabras que rotan en la línea del medio ("IA con / ___ / humana").
-#           La PRIMERA es la que se indexa en el H1: mantenla como keyword principal.
-#           El bucle recorre la lista y vuelve a empezar desde la primera.
-# interval: segundos que se muestra cada palabra antes de cambiar.
-# respectReducedMotion: si es true, quien tenga activado "Reducir movimiento" en su
-#           sistema ve el cambio de palabra sin el giro de las fichas.
-#           Con false, las fichas giran siempre.
 [params.heroFlap]
   words = ["supervisión", "creatividad", "visión", "Guía", "Perspectiva", "alineación", "regulación"]
   interval = 3

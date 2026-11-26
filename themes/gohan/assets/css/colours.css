@@ -1,17 +1,24 @@
-:root {
-	/* Background */
-	--bg: var(--base00);
-	--off-bg: var(--base01);
-	--inner-bg: var(--base02);
+ :root {
+ 	--bg-color: #202020;
+ 	--text-main: #FFFFFF;
+ 	--text-muted: rgba(204, 204, 204, 0.78);
+ 	--border-color: rgba(204, 204, 204, 0.2);
+ 	--surface-hover: rgba(17, 17, 17, 0.06);
+ 	--placeholder-bg: #0E0E0E;
+ 	--transition: all 0.2s ease;
+ 	--max-width: 680px;
+ 
 
-	/* Text */
-	--fg: var(--base05);
-	--off-fg: var(--base04);
-	--muted: var(--base03);
-	--link: var(--base0D);
-	--hover: var(--base0C);
-	--highlight: var(--base0A);
+ 	--off-bg: #282828;
+ 	--inner-bg: #383838;
 
-	/* Logo */
-	--logo: var(--base0B);
-}
+ 	/* Text */
+ 	--fg: #d8d8d8;
+ 	--off-fg: #b8b8b8;
+ 	--muted: #161515cd;
+ 	--link: #00658b;
+ 	--hover: #86c1b9;
+ 	--highlight: #c1f33a;
+
+
+ }

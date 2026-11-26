@@ -2,7 +2,7 @@
     padding: 0;
     margin: 0;
     font-weight: inherit;
-    color: var(--bg);
+   
 }
 
 .page__logo:before {
@@ -29,10 +29,9 @@ a.page__logo-inner:active {
 
 .page__logo-inner:before {
     content: "/";
-    color: var(--bg);
 }
 
 .page__logo-inner:after {
     content: "/ >";
-    color: var(--bg);
+
 }
