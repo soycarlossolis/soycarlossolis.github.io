@@ -10,7 +10,7 @@
             <h2><a href="{{ .Permalink }}">{{ .Title | markdownify }}</a></h2>
             <p class="post__meta">
                 {{ with .Params.author }}{{ . }}, {{ end }}
-                <span class="date">{{ .Date.Format "2 January 2006" }}</span>
+                <span class="date">{{ .Date | time.Format "2 January, 2006" }}</span>
             </p>
         </header>
 

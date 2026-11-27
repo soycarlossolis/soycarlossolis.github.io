@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  {{ partial "site-head.html" . }}
+
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+    rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet">
+  </noscript>
+
+  <style>
+    :root {
+      --bg-color: #202020;
+      --text-main: #FFFFFF;
+      --text-muted: rgba(204, 204, 204, 0.78);
+      --border-color: rgba(204, 204, 204, 0.2);
+      --surface-hover: rgba(17, 17, 17, 0.06);
+      --placeholder-bg: #0E0E0E;
+      --transition: all 0.2s ease;
+      --max-width: 680px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      background-image: linear-gradient(180deg, #404040 0%, var(--bg-color) 35%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: "Roboto Mono", monospace;
+      font-optical-sizing: auto;
+      font-style: normal;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Left Fixed Sidebar Navigation */
+    .side-nav {
+      position: fixed;
+      left: 0;
+      top: 32%;
+      width: 156px;
+      z-index: 10;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-main);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .side-nav a:hover,
+    .side-nav a.is-active {
+      background-color: var(--surface-hover);
+      font-weight: 700;
+    }
+
+    /* Main Centered Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      order: -1;
+      margin-bottom: 16px;
+    }
+
+    /* Page Content */
+    .page-content {
+      display: block;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .page-content>*+* {
+      margin-top: 20px;
+    }
+
+    .profile-photo-placeholder {
+      float: right;
+      width: 144px;
+      height: 144px;
+      margin: 0 0 16px 24px;
+      background-color: var(--placeholder-bg);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .page-content h2 {
+      clear: both;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .page-content h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+
+    .page-content strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .page-content a {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: var(--transition);
+    }
+
+    .page-content a:hover {
+      opacity: 0.7;
+    }
+
+    .page-content ul,
+    .page-content ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 1px solid var(--border-color);
+      list-style-position: inside;
+    }
+
+    .page-content blockquote {
+      border-left: 2px solid var(--text-main);
+      padding-left: 16px;
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    .footer {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      opacity: 0.7;
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .side-nav {
+        position: static;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        border-top: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .side-nav a {
+        flex: 1 1 auto;
+        text-align: center;
+        border-bottom: none;
+        padding: 10px 12px;
+      }
+
+      .side-nav a:last-child {
+        border-right: none;
+      }
+
+      .container {
+        padding: 48px 20px 64px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .profile-photo-placeholder {
+        float: none;
+        margin: 0 0 20px auto;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+  {{- with resources.Get "css/halftone.css" | minify }}
+  <style>
+    {
+        {
+        .Content | safeCSS
+      }
+    }
+  </style>
+  {{- end }}
+</head>
+
+<body>
+
+  {{ partial "sidebar.html" . }}
+  <div class="container">
+
+    <!-- Hero / Header Section -->
+    <header class="hero">
+      <h1 class="hero-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="hero-subtitle">{{ . }}</p>{{ end }}
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+      <article class="page-content">
+        <div class="profile-photo-placeholder" aria-hidden="true">
+
+          <img src="/images/imagen-139px.jpg" srcset="/images/imagen-139px.jpg 1x, /images/imagen-500px.jpg 2x" width="139"
+            alt="carlos solis developer advocate, especialista IA">
+        </div>
+        {{ .Content }}
+      </article>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a class="social-link" id="linkedin-link" href="https://www.linkedin.com/in/soycarlossolis/" target="_blank"
+          rel="noopener noreferrer" aria-label="Perfil de LinkedIn de Carlos Solís">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+      <p class="copyright">&copy; {{ now.Year }} Carlos Solís. Todos los derechos reservados.</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

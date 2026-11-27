@@ -1,8 +1,8 @@
 <!-- Left Sidebar Navigation -->
 <nav class="side-nav" aria-label="Navegación principal">
     <a href="{{ "/blog/" | relURL }}">Blog</a>
-    <a href="#libros">Sobre Mi</a>
-    <a href="#libros">Libros</a>
-    <a href="{{ " /cursos/" | relURL }}">Cursos</a>
+    <a href="{{ "/sobre-mi/" | relURL }}"{{ if eq .RelPermalink "/sobre-mi/" }} class="is-active"{{ end }}>Sobre Mi</a>
+    <!--<a href="#libros">Libros</a>-->
+    <a href="https://www.linkedin.com/learning/instructors/carlos-solis" target="_blank" rel="noopener noreferrer">Cursos</a>
     <a href="https://www.linkedin.com/in/soycarlossolis/" target="_blank" rel="noopener noreferrer">Consultoría</a>
 </nav>

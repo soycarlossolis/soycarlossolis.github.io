@@ -26,6 +26,9 @@
 {{ with resources.Get "css/custom.css" }}
   {{ $styles = $styles | append . }}
 {{ end }}
+{{ with resources.Get "css/halftone.css" }}
+  {{ $styles = $styles | append . }}
+{{ end }}
 {{ $bundle := $styles | resources.Concat "css/bundle.css" | minify }}
 <style>{{ $bundle.Content | safeCSS }}</style>
 <!-- favicon -->

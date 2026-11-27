@@ -47,9 +47,11 @@ disableKinds = ["taxonomy", "term"]
 [[params.socialLinks]]
   icon = "fa-brands fa-linkedin"
   title = "LinkedIn"
-  url = "https://www.linkedin.com/learning/instructors/carlos-solis"
+  url = "https://www.linkedin.com/in/soycarlossolis/"
 
 [params.heroFlap]
   words = ["supervisión", "creatividad", "visión", "Guía", "Perspectiva", "alineación", "regulación"]
   interval = 3
   respectReducedMotion = false
+  # highlightColor: color de las letras de la línea animada (cualquier color CSS: "#FFD400", "gold"...).
+  highlightColor = "#FFD400"

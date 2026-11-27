@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-description: "Notes on AI development, developer tools and Human-in-the-Loop workflows."
+description: "Notas sobre desarrollo con IA y Human-in-the-Loop. Contenido 100% hecho por humanos."
 cascade:
   author: "Carlos Solís"
 ---

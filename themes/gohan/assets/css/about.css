@@ -21,6 +21,14 @@
     display: inline-block;
 }
 
+.aside__social-links li a{
+    color: #FFF;
+    text-decoration: none;
+}
+.aside__social-links li a span{
+    padding: 0 10px
+}
+
 .aside__social-links li::marker {
     content: none;
 }

@@ -5,6 +5,9 @@
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
+  {{- with resources.Get "css/halftone.css" | minify }}
+  <style>{{ .Content | safeCSS }}</style>
+  {{- end }}
 </head>
 <body>
   <div class="container">

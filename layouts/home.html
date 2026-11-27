@@ -109,7 +109,7 @@
       text-align: center;
       margin-bottom: 30px;
     }
-    }
+    
 
     .hero-meta {
       font-size: 15px;
@@ -396,7 +396,7 @@
     .flap-js .flap-board,
     .flap-ready .flap-board {
       /* --cols tiles plus their 4px gaps fill 100% of the H1 width. */
-      --tile-w: calc((100cqw - (var(--cols) - 1) * 4px) / var(--cols));
+      --tile-w: calc((100cqw - ( var(--cols) - 1) * 4px) / var(--cols) );
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -418,6 +418,11 @@
       line-height: calc(var(--tile-w) * 1.35);
       text-align: center;
       color: #F4F4F4;
+    }
+
+    /* Animated (middle) row: colour set in hugo.toml → heroFlap.highlightColor */
+    .flap-row--variable .tile {
+      color: var(--flap-accent, #F4F4F4);
     }
 
     .tile .half {
@@ -457,6 +462,9 @@
       z-index: 2;
     }
   </style>
+  {{- with resources.Get "css/halftone.css" | minify }}
+  <style>{{ .Content | safeCSS }}</style>
+  {{- end }}
 </head>
 
 <body>
@@ -484,7 +492,7 @@
           <span class="line">{{ index $words 0 }}</span>
           <span class="line">humana</span>
         </span>
-        <span class="flap-board" aria-hidden="true" style="{{ printf " --cols: %d" (int $cols) | safeCSS }}"
+        <span class="flap-board" aria-hidden="true" style="{{ printf "--cols: %d; --flap-accent: %s" (int $cols) ($flap.highlightColor | default "#FFD400") | safeCSS }}"
           data-words="{{ $words | jsonify }}" data-rows="{{ $rows | jsonify }}"
           data-interval="{{ $flap.interval | default 3 }}"
           data-respect-reduced-motion="{{ $flap.respectReducedMotion | default false }}"></span>
@@ -503,7 +511,7 @@
 
       <!-- Existing Blog Posts Section -->
       <section class="editorial-feed" id="blog" aria-labelledby="blog-heading">
-        <h2 class="section-title" id="blog-heading">Últimos artículos</h2>
+        <h2 class="section-title" id="blog-heading">Notas sobre desarrollo con IA</h2>
 
 
         {{- range $i, $p := first 6 (where site.RegularPages "Section" "blog").ByDate.Reverse }}
