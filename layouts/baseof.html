@@ -2,6 +2,7 @@
 <html lang="{{ site.Language.Locale | default "en" }}">
 <head>
   {{ partial "site-head.html" . }}
+  {{ partial "fonts-inter.html" . }}
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}

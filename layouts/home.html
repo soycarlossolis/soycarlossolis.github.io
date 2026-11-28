@@ -6,10 +6,7 @@
   <script>document.documentElement.classList.add("flap-js")</script>
   {{ partial "site-head.html" . }}
 
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
-    rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet"></noscript>
+  {{ partial "fonts-mono.html" . }}
 
   <style>
     :root {
@@ -94,7 +91,7 @@
 
     .hero-title {
       font-size: 38px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.1;
       color: var(--text-main);
